@@ -51,6 +51,8 @@ python -m pip install -r requirements.txt
 
 On macOS the launcher resolves OpenMP against the active PyTorch installation so AIHWKit and PyTorch share one runtime.
 
-A second complete run reproduced all 342 rows of the evaluation CSV byte for byte (SHA-256 `2407f715bcbc9e34f28083b8f484efb176ea36a54065b04743831d961b3cbad6`).
+Two complete reruns, including one from a newly installed project environment, reproduced all 342 rows of the evaluation CSV byte for byte (SHA-256 `2407f715bcbc9e34f28083b8f484efb176ea36a54065b04743831d961b3cbad6`).
 
-The [raw evaluations](results/evaluations.csv) include correct counts, denominators and six-by-six confusion matrices for each draw. Rows in each matrix are true labels and columns are predicted labels, in the class order listed above. The [run manifest](results/experiment.json) records software versions, file digests, tile dimensions, participant IDs and separate estimates of variability across training seeds and arrays. The NPZ files store the three trained digital weight sets for the first prespecified seed, 11. Keys are PyTorch state-dict names; the network definition is in [benchmark.py](benchmark.py). The figure can be regenerated with `python plot.py` after installing Matplotlib.
+The CSV gives correct counts, denominators and six-by-six confusion matrices for each draw. Rows are true labels and columns are predictions, in the class order listed above. The manifest records software versions, file digests, tile dimensions, participant IDs and separate estimates of variability across seeds and arrays. [Raw evaluations](results/evaluations.csv) · [Run manifest](results/experiment.json)
+
+The three NPZ files contain the digital weights for each training branch at the first prespecified seed, 11. Array keys match the PyTorch state-dict names in the network definition. With Matplotlib installed, `python plot.py` regenerates the figure from the manifest. [Network and experiment code](benchmark.py)
